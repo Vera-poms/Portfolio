@@ -1,136 +1,160 @@
-import {
-  Box,
-  Flex,
-  Heading,
-  Image,
-  Link,
-  Text,
-} from "@chakra-ui/react"
+import { Box, Flex, Grid, GridItem, Text, Link, SimpleGrid } from "@chakra-ui/react"
+import { MessageCircle, Mail, Briefcase, Download } from "lucide-react"
+import { FaGithub } from "react-icons/fa"
+import { colors, heroGradientProps, textStyles } from "./tokens"
+
+const CV_URL =
+  "https://drive.google.com/drive/folders/1ge2i8XVnhlgo8WpxlnkS0OPE_ryO5kOj?usp=drive_link"
+
+const socials = [
+  { label: "WhatsApp", icon: MessageCircle, href: "https://wa.me/2330551328172" },
+  { label: "Email", icon: Mail, href: "mailto:verapomaa99@gmail.com" },
+  { label: "GitHub", icon: FaGithub, href: "https://github.com/Vera-poms" },
+  {
+    label: "LinkedIn",
+    icon: Briefcase,
+    href: "https://www.linkedin.com/in/vera-ama-pomaa-9a3b24179/?originalSubdomain=gh",
+  },
+]
 
 function Contact() {
   return (
     <Box
       as="footer"
       id="contact"
-      py={4}
-      px={{ base: 4, md: 6 }}
+      color={colors.pureWhite}
+      {...heroGradientProps}
     >
-      {/* Section Heading */}
-      <Heading
-        as="h1"
-        fontFamily="Georgia, serif"
-        fontSize={{ base: "24px", md: "30px" }}
-        fontWeight="bold"
-        textTransform="uppercase"
-        mb={6}
-      >
-        Contact Information
-      </Heading>
-
-      {/* Contact Details */}
       <Flex
+        maxW="1200px"
+        mx="auto"
         direction="column"
-        align="center"
-        justify="center"
-        gap={4}
-        py={4}
+        gap={{ base: 6, md: 8 }}
+        py={{ base: "40px", md: "64px" }}
+        px={{ base: 4, md: 8 }}
       >
-        {/* Profile Links */}
-        <Flex
-          align="center"
-          justify="center"
-          gap={{ base: 6, md: 12 }}
-          wrap="wrap"
+        <Grid
+          templateColumns={{ base: "1fr", md: "repeat(12, 1fr)" }}
+          alignItems="center"
+          gap={{ base: 6, md: 8 }}
         >
-          <Link
-            href="https://wa.me/2330551328172"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
+          <GridItem colSpan={{ base: 1, md: 6 }}>
+            <Flex direction="column" gap={2}>
+              <Text {...textStyles.labelSm} color={colors.pureWhite}>
+                GET IN TOUCH
+              </Text>
+              <Box as="h2" {...textStyles.headlineLg} color={colors.pureWhite}>
+                Contact Information
+              </Box>
+              <Text {...textStyles.bodyMd} color={colors.pureWhite} maxW="480px">
+                Open to full-stack engineering roles, collaborative product builds,
+                and technical conversations.
+              </Text>
+            </Flex>
+          </GridItem>
+
+          <GridItem colSpan={{ base: 1, md: 6 }}>
+            {/* Mobile: 2x2 grid */}
+            <SimpleGrid columns={2} gap={3} display={{ base: "grid", md: "none" }}>
+              {socials.map((social) => (
+                <Link
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  display="inline-flex"
+                  alignItems="center"
+                  justifyContent="center"
+                  gap={2}
+                  px={4}
+                  py={2}
+                  borderRadius="full"
+                  bg={colors.pureWhite}
+                  color={colors.pureBlack}
+                  {...textStyles.labelLg}
+                  _hover={{ textDecoration: "none", opacity: 0.9 }}
+                >
+                  <social.icon size={18} />
+                  {social.label}
+                </Link>
+              ))}
+            </SimpleGrid>
+
+            {/* Desktop: right-aligned wrapped row */}
+            <Flex
+              display={{ base: "none", md: "flex" }}
+              wrap="wrap"
+              align="center"
+              justify="flex-end"
+              gap={4}
+            >
+              {socials.map((social) => (
+                <Link
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  display="inline-flex"
+                  alignItems="center"
+                  justifyContent="center"
+                  gap={2}
+                  px={4}
+                  py={2}
+                  borderRadius="full"
+                  bg={colors.pureWhite}
+                  color={colors.pureBlack}
+                  {...textStyles.labelLg}
+                  _hover={{ textDecoration: "none", opacity: 0.9 }}
+                >
+                  <social.icon size={18} />
+                  {social.label}
+                </Link>
+              ))}
+            </Flex>
+          </GridItem>
+        </Grid>
+
+        {/* Bottom bar: copyright + CV button */}
+        <Flex
+          direction={{ base: "column-reverse", md: "row" }}
+          align={{ base: "stretch", md: "center" }}
+          justify="space-between"
+          gap={4}
+          pt={{ base: 4, md: 6 }}
+          borderTop="1px solid"
+          borderColor="rgba(255,255,255,0.3)"
+        >
+          <Text
+            textAlign={{ base: "center", md: "left" }}
+            {...textStyles.labelLg}
+            color={colors.pureWhite}
           >
-            <Image
-              src="/images/whatsapp (1).png"
-              alt="WhatsApp"
-              w="42px"
-              h="42px"
-              objectFit="contain"
-            />
-          </Link>
+            Copyright © 2026 Vera Ama Pomaa. All rights reserved.
+          </Text>
 
           <Link
-            href="mailto:verapomaa99@gmail.com"
-            aria-label="Email"
-          >
-            <Image
-              src="/images/email (3).png"
-              alt="Email"
-              w="42px"
-              h="42px"
-              objectFit="contain"
-            />
-          </Link>
-
-          <Link
-            href="https://github.com/Vera-poms"
+            href={CV_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub"
+            display="inline-flex"
+            alignItems="center"
+            justifyContent="center"
+            gap={2}
+            w={{ base: "full", md: "auto" }}
+            px={6}
+            py={3}
+            borderRadius="full"
+            bg={colors.pureBlack}
+            color={colors.pureWhite}
+            {...textStyles.labelLg}
+            _hover={{ textDecoration: "none", opacity: 0.9 }}
           >
-            <Image
-              src="/images/github (1).png"
-              alt="GitHub"
-              w="42px"
-              h="42px"
-              objectFit="contain"
-            />
-          </Link>
-
-          <Link
-            href="https://www.linkedin.com/in/vera-ama-pomaa-9a3b24179/?originalSubdomain=gh"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <Image
-              src="/images/linkedin (1).png"
-              alt="LinkedIn"
-              w="42px"
-              h="42px"
-              objectFit="contain"
-            />
+            <Download size={18} />
+            Download my CV
           </Link>
         </Flex>
-
-        {/* Download CV */}
-        <Link
-          href="https://drive.google.com/drive/folders/1ge2i8XVnhlgo8WpxlnkS0OPE_ryO5kOj?usp=drive_link"
-          target="_blank"
-          rel="noopener noreferrer"
-          bg="#800080"
-          color="white"
-          fontFamily="Georgia, serif"
-          fontSize="12px"
-          fontWeight="bold"
-          px={3}
-          py={2}
-          borderRadius="6px"
-          textDecoration="none"
-          _hover={{
-            bg: "#5f005f",
-            textDecoration: "none",
-          }}
-        >
-          Download my CV
-        </Link>
-
-        {/* Copyright */}
-        <Text
-          fontFamily="Georgia, serif"
-          fontSize="11px"
-          textAlign="center"
-        >
-          Copyright ©, All rights reserved.
-        </Text>
       </Flex>
     </Box>
   )

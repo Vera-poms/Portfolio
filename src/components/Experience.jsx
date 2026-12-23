@@ -1,48 +1,56 @@
-import {
-  Box,
-  Heading,
-  Text,
-} from "@chakra-ui/react"
+import { Box, Flex, SimpleGrid, Text } from "@chakra-ui/react"
+import { colors, textStyles } from "./tokens"
+
+function ExperienceCard({ title, meta, metaColor, children }) {
+  return (
+    <Flex
+      h="full"
+      direction="column"
+      gap={3}
+      p={{ base: 4, md: 6 }}
+      borderRadius="16px"
+      bg={colors.surfaceContainerLow}
+      border="1px solid"
+      borderColor={colors.outlineVariant}
+    >
+      <Flex direction="column" gap={1}>
+        <Box as="h3" {...textStyles.titleLg} color={colors.pureBlack}>
+          {title}
+        </Box>
+        <Text {...textStyles.labelSm} color={metaColor}>
+          {meta}
+        </Text>
+      </Flex>
+      <Text {...textStyles.bodyMd} color={colors.pureBlack}>
+        {children}
+      </Text>
+    </Flex>
+  )
+}
 
 function Experience() {
   return (
-    <Box as="section" py={4} px={{ base: 4, md: 6 }}>
-      {/* Section Heading */}
-      <Heading
-        as="h1"
-        fontFamily="Georgia, serif"
-        fontSize={{ base: "24px", md: "30px" }}
-        fontWeight="bold"
-        textTransform="uppercase"
-        mb={6}
-      >
-        Experience
-      </Heading>
-
-      {/* Experience Details */}
+    <Box as="section" id="experience">
       <Box
-        width="100%"
-        maxW="860px"
-        px={{ base: 0, md: 2 }}
+        maxW="1200px"
+        mx="auto"
+        py={{ base: "40px", md: "64px" }}
+        px={{ base: 4, md: 8 }}
       >
-        {/* Frontend Developer */}
-        <Box mb={{ base: 12, md: 20 }}>
-          <Heading
-            as="h2"
-            fontFamily="Georgia, serif"
-            fontSize={{ base: "19px", md: "24px" }}
-            color="#39305e"
-            textAlign="center"
-            textTransform="uppercase"
-            mb={4}
-          >
-            Front-end Developer
-          </Heading>
+        <Flex direction="column" gap={1} mb={{ base: 6, md: 8 }}>
+          <Text {...textStyles.labelSm} color={colors.secondary}>
+            CAREER FOCUS
+          </Text>
+          <Box as="h2" {...textStyles.headlineLg} color={colors.pureBlack}>
+            Experience
+          </Box>
+        </Flex>
 
-          <Text
-            fontFamily="Georgia, serif"
-            fontSize="14px"
-            lineHeight="1.25"
+        <SimpleGrid columns={{ base: 1, md: 2 }} gap={{ base: 4, md: 6 }}>
+          <ExperienceCard
+            title="Front-End Developer"
+            meta="React • TypeScript • Tailwind CSS • Netlify"
+            metaColor={colors.primary}
           >
             As a Frontend Web Developer, I design and build responsive,
             user-focused web applications with React and modern CSS frameworks
@@ -52,37 +60,23 @@ function Experience() {
             focus on clean UI design, full CRUD functionality, mobile-first
             responsiveness, and seamless deployment with Netlify, showcasing
             end-to-end project ownership from development to hosting.
-          </Text>
-        </Box>
+          </ExperienceCard>
 
-        {/* Backend Developer */}
-        <Box>
-          <Heading
-            as="h2"
-            fontFamily="Georgia, serif"
-            fontSize={{ base: "19px", md: "24px" }}
-            color="#39305e"
-            textAlign="center"
-            textTransform="uppercase"
-            mb={4}
-          >
-            Back-end Developer
-          </Heading>
-
-          <Text
-            fontFamily="Georgia, serif"
-            fontSize="14px"
-            lineHeight="1.25"
+          <ExperienceCard
+            title="Back-End Developer"
+            meta="FastAPI • MongoDB • REST APIs • JWT Auth"
+            metaColor={colors.secondary}
           >
             As a Backend Developer, I build secure and scalable APIs with
             FastAPI and MongoDB. My experience includes implementing JWT
             authentication with role-based access control, designing and
             documenting RESTful endpoints, and ensuring seamless integration
-            with frontend applications. I focus on data security, API usability,
-            and efficient storage/retrieval systems, delivering backend
-            solutions that support reliable and dynamic web applications.
-          </Text>
-        </Box>
+            with frontend applications. I focus on data security, API
+            usability, and efficient storage/retrieval systems, delivering
+            backend solutions that support reliable and dynamic web
+            applications.
+          </ExperienceCard>
+        </SimpleGrid>
       </Box>
     </Box>
   )
