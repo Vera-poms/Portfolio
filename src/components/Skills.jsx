@@ -56,11 +56,12 @@ const proficientOutline = [
   "Sass",
   "FastAPI",
   "Chakra UI",
+  "Python",
 ]
 
 const learning = [
   { label: "React Native", bg: colors.primary },
-  { label: "Python", bg: colors.secondaryContainer },
+  // { label: "Python", bg: colors.secondaryContainer },
   { label: "Expo", bg: colors.pureWhite, light: true },
 ]
 
@@ -118,7 +119,7 @@ function Skills() {
           </GridItem>
 
           {/* Learning — 4 cols on desktop */}
-          <GridItem colSpan={{ base: 1, md: 4 }}>
+          <GridItem colSpan={{ base: 1, md: 3 }}>
             <Box h="full" p={{ base: 4, md: 6 }} borderRadius="16px" bg={colors.pureBlack}>
               <Box as="h3" {...textStyles.titleMd} color={colors.pureWhite} mb={4}>
                 Currently Learning

@@ -37,11 +37,15 @@ function Intro() {
             </Text>
 
             <Text {...textStyles.bodyMd} color={colors.onSurfaceVariant} maxW="760px">
-              I am comfortable owning a feature end-to-end, from understanding the
-              requirement to deploying and supporting it in production, within
-              Azure and Azure DevOps environments. I care about clean, maintainable
-              code and clear communication, and I am always looking to pick up new
-              tools and ideas along the way.
+              I am comfortable owning a feature end-to-end within Azure and Azure
+              DevOps environments — from speaking directly with customers to align
+              on requirements, to deploying and supporting it in production with a
+              security-first DevSecOps mindset. I also use AI-assisted workflows to
+              move faster across the stack: building quick artifacts to validate
+              requirements early, writing and running tests, and troubleshooting
+              bugs in CI pipelines. I care about clean, maintainable code and clear
+              communication, and I am always looking to pick up new tools and ideas
+              along the way.
             </Text>
           </Flex>
         </GridItem>

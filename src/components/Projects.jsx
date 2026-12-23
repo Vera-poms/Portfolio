@@ -2,10 +2,11 @@ import { Box, Flex, Image, Text, Link, SimpleGrid } from "@chakra-ui/react"
 import { ArrowRight } from "lucide-react"
 import { colors, textStyles } from "./tokens"
 
+
 const projects = [
   {
     title: "Advert Management API",
-    image: "/images/advert-management-platform-api.onrender.com_docs.png",
+    image: "./src/assets/images/advert-management-platform-api.onrender.com_docs.png",
     meta: "FastAPI • MongoDB • JWT",
     metaColor: colors.primary,
     description:
@@ -14,21 +15,21 @@ const projects = [
   },
   {
     title: "Interactive Comments Section Page",
-    image: "/images/desktop-view.png",
+    image: "./src/assets/images/desktop-view.png",
     meta: "React • TypeScript • Tailwind CSS",
     metaColor: colors.secondary,
     description:
       "Built a feature-rich comments system with React, TypeScript, and TailwindCSS. Supports nested replies, voting, editing, and deletion, with persistent state via localStorage. Designed with modular components, responsive layouts, and smooth interactions for consistent performance on all screen sizes.",
-    url: "https://interactivecommentsverapoms.netlify.app/",
+    url: "https://vera-poms.github.io/interactive-comments-section/",
   },
   {
     title: "A Sneaker Sales Page",
-    image: "/images/my_desktop_screenshot.png",
+    image: "./src/assets/images/my_desktop_screenshot.png",
     meta: "HTML5 • Tailwind CSS • JavaScript",
     metaColor: colors.primary,
     description:
       "Created a mobile-first product page using HTML5, CSS (Flexbox & Grid), TailwindCSS, and JavaScript. Includes lightbox gallery, thumbnail navigation, cart functionality, and optimized assets for fast load times. Designed for usability, responsiveness, and engaging shopping experiences across devices.",
-    url: "https://ecommerce-product-page-vera.netlify.app/",
+    url: "https://vera-poms.github.io/ecommerce-product-page-main/",
   },
 ]
 
